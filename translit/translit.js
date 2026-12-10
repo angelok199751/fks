@@ -88,9 +88,13 @@
                     return translitJapanese(text).then(function (result) {
                         if (token !== runToken) return;
                         output.textContent = result;
-                        var extra = hasKana ? '' : ' В тексте нет каны — возможно, это китайский: проверьте чтение.';
+                        var unread = /[\u3040-\u30ff\u3400-\u9fff]/.test(result);
+                        var extra = hasKana
+                            ? ''
+                            : ' В тексте нет каны — возможно, это китайский: пока инструмент читает только японский.';
+                        if (unread) extra += ' Часть иероглифов не распознана.';
                         setStatus('Язык: ' + LANG_NAME[lang] + '. Это чтение, а не перевод.' + extra,
-                            hasKana ? 'ok' : 'warn');
+                            (hasKana && !unread) ? 'ok' : 'warn');
                     });
                 }).catch(function (err) {
                     if (token !== runToken) return;
