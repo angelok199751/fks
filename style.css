@@ -286,6 +286,24 @@ img, svg { display: block; max-width: 100%; }
     font-weight: 700;
 }
 
+.hero-tool-link {
+    margin: 18px 0 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.hero-tool-link a {
+    color: #ffc3d8;
+    border-bottom: 1px dashed rgba(255, 77, 141, .45);
+    padding-bottom: 2px;
+    transition: color .15s ease, border-color .15s ease;
+}
+
+.hero-tool-link a:hover {
+    color: var(--text);
+    border-bottom-color: var(--pink);
+}
+
 /* ---------- макет плеера ---------- */
 
 .hero-visual {

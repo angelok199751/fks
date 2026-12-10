@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Транслит песен — японский, немецкий, французский | Караоке</title>
+    <meta name="description" content="Вставьте текст песни на японском, немецком или французском и получите читаемую запись русскими буквами. Бесплатно, без регистрации, текст никуда не отправляется.">
+    <meta name="theme-color" content="#0a0c12">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Транслит песен — пойте на любом языке">
+    <meta property="og:description" content="Японский, немецкий и французский текст — русскими буквами. Прямо в браузере.">
+
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="translit.css">
+</head>
+
+<body>
+
+<header class="site-header" id="top">
+    <div class="container header-inner">
+        <a class="logo" href="../index.html" aria-label="Караоке — на главную">
+            <span class="logo-mark">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2.8" width="6" height="11.2" rx="3"/>
+                    <path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21M9.2 21h5.6"/>
+                </svg>
+            </span>
+            <span class="logo-text">караоке<span class="logo-dot">.</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Разделы сайта">
+            <a href="../index.html#downloads">Скачать</a>
+            <a href="../index.html#how">Как пользоваться</a>
+            <a href="../index.html#library">Библиотека</a>
+            <a href="index.html" class="is-active" aria-current="page">Транслит</a>
+        </nav>
+
+        <a class="btn btn-small btn-primary" href="../index.html#downloads">Скачать</a>
+    </div>
+</header>
+
+<main>
+
+    <section class="translit-hero">
+        <div class="container">
+            <span class="pill">🌐 Инструмент для текстов песен</span>
+
+            <h1>
+                Поём <span class="grad">на любом языке</span>
+            </h1>
+
+            <p class="lead">
+                Вставьте текст песни на японском, немецком или французском —
+                получите те же слова, записанные русскими буквами.
+                Ничего не нужно устанавливать и никуда не отправляется.
+            </p>
+        </div>
+    </section>
+
+    <section class="translit-section">
+        <div class="container">
+
+            <div class="translit-card">
+
+                <div class="translit-toolbar">
+                    <div class="lang-tabs" role="tablist" aria-label="Язык текста">
+                        <button class="lang-tab active" type="button" role="tab" aria-selected="true" data-lang="auto">Авто</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="ja">日本語 · Японский</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="de">Deutsch · Немецкий</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="fr">Français · Французский</button>
+                    </div>
+
+                    <div class="translit-actions">
+                        <button class="btn btn-ghost btn-small" type="button" id="sampleBtn">Пример</button>
+                        <button class="btn btn-ghost btn-small" type="button" id="clearBtn">Очистить</button>
+                    </div>
+                </div>
+
+                <div class="translit-grid">
+                    <div class="translit-pane">
+                        <label class="pane-title" for="sourceText">Оригинал</label>
+                        <textarea
+                            id="sourceText"
+                            class="translit-input"
+                            placeholder="Вставьте текст песни на японском, немецком или французском…"
+                            spellcheck="false"
+                            autocapitalize="off"
+                            autocomplete="off"
+                        ></textarea>
+                    </div>
+
+                    <div class="translit-pane">
+                        <div class="pane-head">
+                            <span class="pane-title">Русскими буквами</span>
+                            <button class="btn btn-ghost btn-small copy-btn" type="button" id="copyBtn">Копировать</button>
+                        </div>
+                        <div
+                            id="resultText"
+                            class="translit-output"
+                            role="status"
+                            aria-live="polite"
+                            aria-atomic="false"
+                        ></div>
+                    </div>
+                </div>
+
+                <div class="translit-status" id="translitStatus" role="status" aria-live="polite"></div>
+            </div>
+
+            <p class="translit-note">
+                Это <strong>чтение, а не перевод</strong>: инструмент показывает, как произносить слова,
+                но не объясняет их смысл. Текст обрабатывается прямо в браузере и никуда не отправляется.
+            </p>
+
+        </div>
+    </section>
+
+    <section class="section translit-about">
+        <div class="container">
+
+            <div class="section-head section-head-center">
+                <span class="eyebrow">Как это работает</span>
+                <h2>Три языка — три подхода</h2>
+                <p>Чем сложнее письменность, тем больше данных нужно для чтения.</p>
+            </div>
+
+            <div class="translit-cards">
+                <article class="translit-info">
+                    <div class="translit-info-icon">あ</div>
+                    <h3>Японский</h3>
+                    <p>
+                        Кана читается сразу, а кандзи — по словарю чтений. Словарь
+                        (~17 МБ) скачивается один раз при первом японском тексте
+                        и дальше берётся из кэша браузера.
+                    </p>
+                </article>
+
+                <article class="translit-info">
+                    <div class="translit-info-icon">ß</div>
+                    <h3>Немецкий</h3>
+                    <p>
+                        Работает по правилам: <em>sch</em> → «ш», <em>ei</em> → «ай»,
+                        <em>ch</em> → «х», конечное оглушение. Отдельные слова
+                        вроде Rammstein узнаются как исключения.
+                    </p>
+                </article>
+
+                <article class="translit-info">
+                    <div class="translit-info-icon">ç</div>
+                    <h3>Французский</h3>
+                    <p>
+                        Носовые гласные, немые окончания и сочетания вроде
+                        <em>ch</em>, <em>qu</em>, <em>gn</em>. Запись приблизительная:
+                        французское произношение зависит от контекста.
+                    </p>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <span class="logo-mark">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2.8" width="6" height="11.2" rx="3"/>
+                    <path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21M9.2 21h5.6"/>
+                </svg>
+            </span>
+            <span>караоке<span class="logo-dot">.</span></span>
+        </div>
+
+        <nav class="footer-nav" aria-label="Ссылки в подвале">
+            <a href="../index.html#downloads">Скачать</a>
+            <a href="../index.html#how">Как пользоваться</a>
+            <a href="../index.html#library">Библиотека</a>
+            <a href="index.html">Транслит</a>
+            <a href="../index.html#faq">Вопросы</a>
+        </nav>
+
+        <div class="footer-copy">
+            © <span id="year">2026</span> · Сделано для домашних концертов
+        </div>
+    </div>
+</footer>
+
+<script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+</script>
+<script src="translit.js"></script>
+
+</body>
+</html>
