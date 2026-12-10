@@ -393,6 +393,42 @@ button { font-family: inherit; }
     box-shadow: 0 0 22px rgba(255, 77, 141, .25);
 }
 
+/* переключатель «с оценкой / без оценки» */
+.mode-btn {
+    background: var(--bg-2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 10px 14px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all .15s ease;
+    white-space: nowrap;
+}
+
+.mode-btn:hover { color: var(--text); }
+
+.mode-btn.fun {
+    color: #1a1205;
+    background: linear-gradient(92deg, #ffd166, #ffa94d);
+    border-color: transparent;
+    box-shadow: 0 0 20px rgba(255, 177, 77, .3);
+}
+
+/* без оценки: микрофон и живой разбор не нужны */
+#screen-karaoke.mode-fun .feedback-panel,
+#screen-karaoke.mode-fun #micBtn {
+    display: none;
+}
+
+/* итог без балла: вместо гигантских процентов — короткое «Спето!» */
+.result-panel.mode-fun .score-big {
+    font-size: clamp(44px, 7vw, 64px);
+    margin-bottom: 6px;
+}
+
+.result-panel.mode-fun .score-caption { display: none; }
+
 /* ---------- сцена ---------- */
 
 .stage {

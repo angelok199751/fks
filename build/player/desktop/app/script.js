@@ -237,6 +237,40 @@ const state = {
 
 const DEFAULT_LIBRARY_ID = 'lib-default';
 
+/* Режим исполнения: 'score' — с оценкой попадания в ноты (по умолчанию),
+   'fun' — без оценки: микрофон не включается, балл не считается. */
+const MODE_KEY = 'karaokeMode';
+let playMode = localStorage.getItem(MODE_KEY) === 'fun' ? 'fun' : 'score';
+
+function applyMode() {
+    const fun = playMode === 'fun';
+    const btn = $('modeBtn');
+    if (btn) {
+        btn.classList.toggle('fun', fun);
+        btn.textContent = fun ? '🎉 Без оценки' : '🎯 С оценкой';
+        btn.title = fun
+            ? 'Без оценки: просто поём, микрофон не нужен'
+            : 'С оценкой: микрофон и итоговый балл';
+    }
+    $('screen-karaoke').classList.toggle('mode-fun', fun);
+    $('resultPanel').classList.toggle('mode-fun', fun);
+}
+
+function setMode(mode) {
+    playMode = mode === 'fun' ? 'fun' : 'score';
+    localStorage.setItem(MODE_KEY, playMode);
+    applyMode();
+    if (!$('screen-karaoke').classList.contains('active')) return;
+    resetPerfStats();
+    resetFeedback();
+    if (playMode === 'score') {
+        micDenied = false;
+        enableMic(true);
+    } else {
+        turnMicOff();
+    }
+}
+
 async function loadLibraries() {
     state.libraries = await idbGetAll('libraries');
     if (!state.libraries.some((l) => l.id === DEFAULT_LIBRARY_ID)) {
@@ -712,15 +746,24 @@ async function openSong(song) {
     $('resultPanel').classList.remove('show');
     $('mainPanel').style.display = '';
     resetFeedback();
+    applyMode();
 
     $('playPauseBtn').disabled = false;
     $('stopBtn').disabled = false;
     $('replayBtn').disabled = false;
     updateTimeUI();
 
-    // микрофон не надо включать вручную — просим доступ сразу
-    enableMic(true);
+    if (playMode === 'score') {
+        // микрофон не надо включать вручную — просим доступ сразу
+        enableMic(true);
+    } else {
+        turnMicOff();
+    }
 }
+
+$('modeBtn').addEventListener('click', () => {
+    setMode(playMode === 'score' ? 'fun' : 'score');
+});
 
 $('backBtn').addEventListener('click', () => {
     stopPlayback();
@@ -953,6 +996,7 @@ function updateSingCountdown(t) {
 }
 
 function ensureMicForPlayback() {
+    if (playMode === 'fun') return;
     if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
     if (!micOn) enableMic(!micDenied);
 }
@@ -1186,6 +1230,7 @@ function scoreFrame(cents) {
 }
 
 function evaluateFrame(t) {
+    if (playMode === 'fun') return;   // без оценки: не анализируем и не считаем баллы
     const exp = expectedAt(t);
     const marker = $('indicatorMarker');
     const fb = $('feedbackText');
@@ -1294,6 +1339,10 @@ $('againBtn').addEventListener('click', () => {
 
 function finishPerformance() {
     updatePlayBtn();
+    if (playMode === 'fun') {
+        showFunResult();
+        return;
+    }
     if (!perfStats || perfStats.total === 0) {
         // не было вокальных кадров — покажем подсказку
         showResult(0, { noSinging: true });
@@ -1314,9 +1363,19 @@ function finishPerformance() {
     showResult(score, s);
 }
 
+function showFunResult() {
+    turnMicOff();                 // в этом режиме микрофон и не включался
+    $('mainPanel').style.display = 'none';
+    $('resultPanel').classList.add('show', 'mode-fun');
+    $('score').textContent = 'Спето!';
+    $('resultMessage').textContent = 'Спасибо за песню!';
+    $('resultDetails').textContent = 'Без оценок — просто спели в удовольствие.';
+}
+
 function showResult(score, stats) {
     turnMicOff();                 // песня закончилась — отпускаем микрофон
     $('mainPanel').style.display = 'none';
+    $('resultPanel').classList.remove('mode-fun');
     $('resultPanel').classList.add('show');
     $('score').textContent = score + '%';
 
@@ -1353,6 +1412,7 @@ function showResult(score, stats) {
 ============================================================ */
 
 async function boot() {
+    applyMode();
     try {
         await refreshLibrary();
     } catch (err) {
