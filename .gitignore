@@ -1,0 +1,4 @@
+﻿downloads/*.exe
+downloads/*.zip
+__pycache__/
+*.pyc

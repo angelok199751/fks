@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+<title>Караоке — библиотека песен</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet"
+>
+
+<!-- Чтение .karaoke ZIP-архива: локальная копия, CDN — запасной вариант -->
+<script src="vendor/jszip.min.js"></script>
+<script>if (typeof JSZip === 'undefined') {
+    document.write('<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"><\/script>');
+}</script>
+
+<link rel="stylesheet" href="style.css?v=5">
+
+
+</head>
+
+<body>
+
+<!-- ========================================================
+     LIBRARY
+========================================================= -->
+
+<div class="screen active" id="screen-library">
+
+
+<div class="library-wrap">
+
+    <div class="library-header">
+
+        <div>
+
+            <h1 class="brand-title">
+                Библиотека песен
+            </h1>
+
+        </div>
+
+        <button
+            class="add-song-btn"
+            id="openAddModalBtn"
+            type="button"
+        >
+            + Добавить свою песню
+        </button>
+
+    </div>
+
+    <!-- ===== БИБЛИОТЕКИ ===== -->
+
+    <div class="library-toolbar">
+
+        <div class="lib-tabs" id="libTabs"></div>
+
+        <button class="lib-add-btn" id="addLibraryBtn" type="button" title="Создать новую библиотеку">
+            + Библиотека
+        </button>
+
+        <input
+            class="search-input"
+            id="searchInput"
+            type="search"
+            placeholder="Поиск по названию или исполнителю…"
+            autocomplete="off"
+        >
+
+    </div>
+
+    <div class="library-meta">
+        <span id="libraryCount">0 песен</span>
+    </div>
+
+    <div
+        class="song-grid"
+        id="songGrid"
+    ></div>
+
+    <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">🎤</div>
+        <div class="empty-title">Здесь пока пусто</div>
+        <div class="empty-hint">
+            Нажми «+ Добавить свою песню» и выбери файл <b>.karaoke</b>.
+        </div>
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ========================================================
+     KARAOKE
+========================================================= -->
+
+<div
+    class="screen"
+    id="screen-karaoke"
+>
+
+
+<div class="karaoke-wrap">
+
+    <!-- TOPBAR -->
+
+    <div class="topbar">
+
+        <button
+            class="back-btn"
+            id="backBtn"
+            type="button"
+        >
+            ← Библиотека
+        </button>
+
+        <div class="song-meta">
+
+            <div
+                class="k-title"
+                id="kTitle"
+            >
+                —
+            </div>
+
+            <div
+                class="k-artist"
+                id="kArtist"
+            >
+                —
+            </div>
+
+        </div>
+
+        <div class="topbar-actions">
+
+            <div
+                class="audio-dd"
+                id="audioSrc"
+                title="Что играет"
+                style="display: none;"
+            ></div>
+
+            <button
+                class="icon-btn"
+                id="micBtn"
+                type="button"
+            >
+                🎙 Микрофон
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN PLAYER -->
+
+    <div id="mainPanel">
+
+        <!-- STAGE -->
+
+        <div class="stage">
+
+            <div
+                class="stage-glow"
+                id="stageGlow"
+            ></div>
+
+            <div
+                class="countdown"
+                id="countdown"
+            ></div>
+
+            <div class="line-prev"
+                 id="previousLine"
+            ></div>
+
+            <div
+                class="line-current"
+                id="currentLine"
+            >
+                <span class="words"></span>
+            </div>
+
+            <div
+                class="line-next"
+                id="nextLine"
+            ></div>
+
+            <div
+                class="no-lyrics-hint"
+                id="noLyricsHint"
+                style="display: none;"
+            >
+                Для этой песни нет текста —
+                просто пой по мелодии.
+            </div>
+
+        </div>
+
+
+        <!-- CONTROLS -->
+
+        <div class="controls-row">
+
+            <button
+                class="play-btn"
+                id="playPauseBtn"
+                type="button"
+                disabled
+            >
+                ▶ Играть
+            </button>
+
+            <button
+                class="ctrl-btn"
+                id="stopBtn"
+                type="button"
+                disabled
+            >
+                ■ Стоп
+            </button>
+
+            <button
+                class="ctrl-btn"
+                id="replayBtn"
+                type="button"
+                disabled
+            >
+                ↻ Заново
+            </button>
+
+
+            <div class="progress-wrap">
+
+                <div
+                    class="progress-bar"
+                    id="progressBar"
+                >
+                    <canvas
+                        id="waveBarCanvas"
+                    ></canvas>
+                    <div
+                        class="progress"
+                        id="progress"
+                    ></div>
+                </div>
+
+                <div
+                    class="time-label"
+                    id="time"
+                >
+                    0:00 / 0:00
+                </div>
+
+            </div>
+
+
+            <div class="volume-wrap">
+
+                🔊
+
+                <input
+                    type="range"
+                    id="volumeSlider"
+                    min="0"
+                    max="100"
+                    value="100"
+                >
+
+            </div>
+
+        </div>
+
+
+        <!-- VOICE FEEDBACK -->
+
+        <div class="feedback-panel">
+
+            <div
+                class="feedback-text"
+                id="feedbackText"
+            ></div>
+
+            <div class="indicator">
+
+                <div class="indicator-track">
+
+                    <div
+                        class="indicator-marker"
+                        id="indicatorMarker"
+                    ></div>
+
+                </div>
+
+                <div class="indicator-labels">
+                    <span>ниже</span>
+                    <span>точно</span>
+                    <span>выше</span>
+                </div>
+
+            </div>
+
+            <div
+                class="mic-status"
+                id="micStatus"
+            >
+                Микрофон включается…
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         RESULT
+    =================================================== -->
+
+    <div
+        class="result-panel"
+        id="resultPanel"
+    >
+
+        <div class="result-eyebrow">
+            Вот и всё
+        </div>
+
+        <div
+            class="score-big"
+            id="score"
+        >
+            0%
+        </div>
+
+        <div class="score-caption">
+            попадание в ноты
+        </div>
+
+        <div
+            class="result-message"
+            id="resultMessage"
+        ></div>
+
+        <div
+            class="result-details"
+            id="resultDetails"
+        ></div>
+
+        <div class="result-actions">
+
+            <button
+                class="btn btn-primary"
+                id="againBtn"
+                type="button"
+            >
+                🎤 Спеть ещё раз
+            </button>
+
+            <button
+                class="btn btn-ghost"
+                id="toLibraryBtn"
+                type="button"
+            >
+                🏠 В библиотеку
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ========================================================
+     ADD SONG MODAL
+========================================================= -->
+
+<div
+    class="modal-overlay"
+    id="addModalOverlay"
+>
+
+
+<div class="modal">
+
+    <h2>
+        Новая песня
+    </h2>
+
+    <div class="modal-sub">
+        Выбери готовый файл песни формата .karaoke.
+    </div>
+
+
+    <form id="addSongForm">
+
+        <label
+            class="file-drop"
+            for="karaokeFile"
+        >
+
+            <div class="file-drop-icon">
+                🎵
+            </div>
+
+            <div class="file-drop-title">
+                Выбрать файл песни
+            </div>
+
+            <div class="file-drop-hint">
+                Поддерживается формат .karaoke
+            </div>
+
+            <input
+                type="file"
+                id="karaokeFile"
+                accept=".karaoke"
+            >
+
+        </label>
+
+
+        <div
+            class="selected-file"
+            id="selectedFile"
+            style="display: none;"
+        ></div>
+
+
+        <div
+            class="modal-status"
+            id="modalStatus"
+        ></div>
+
+
+        <div class="modal-actions">
+
+            <button
+                type="button"
+                class="btn btn-ghost"
+                id="cancelAddBtn"
+            >
+                Отмена
+            </button>
+
+            <button
+                type="submit"
+                class="btn btn-primary"
+            >
+                Добавить
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+</div>
+
+<!-- ========================================================
+     SCRIPTS
+========================================================= -->
+
+<script src="script.js?v=5"></script>
+
+</body>
+</html>

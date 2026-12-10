@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Караоке — редактор и плеер для домашних концертов</title>
+    <meta name="description" content="Соберите караоке из любимой песни в редакторе и спойте её в плеере: текст, минус и подсказки, попадаете ли вы в ноты.">
+    <meta name="theme-color" content="#0a0c12">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Караоке — редактор и плеер для домашних концертов">
+    <meta property="og:description" content="Соберите караоке из любимой песни и спойте её с подсказками, попадаете ли вы в ноты.">
+
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header" id="top">
+    <div class="container header-inner">
+        <a class="logo" href="#top" aria-label="Караоке — на главную">
+            <span class="logo-mark">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2.8" width="6" height="11.2" rx="3"/>
+                    <path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21M9.2 21h5.6"/>
+                </svg>
+            </span>
+            <span class="logo-text">караоке<span class="logo-dot">.</span></span>
+        </a>
+
+        <nav class="nav" aria-label="Разделы сайта">
+            <a href="#downloads">Скачать</a>
+            <a href="#how">Как пользоваться</a>
+            <a href="#library">Библиотека</a>
+        </nav>
+
+        <a class="btn btn-small btn-primary" href="#downloads">Скачать</a>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero">
+        <div class="container hero-inner">
+
+            <div class="hero-copy">
+                <span class="pill">🎶 Домашнее караоке для Windows</span>
+
+                <h1>
+                    Спой так,<br>
+                    чтобы <span class="grad">попасть в ноты</span>
+                </h1>
+
+                <p class="lead">
+                    Редактор собирает караоке-файл из любой песни: минус, текст и мелодия.
+                    Плеер показывает строки, слушает микрофон и подсказывает, ниже вы поёте
+                    или выше. В конце — честная оценка.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn btn-primary btn-lg" href="https://github.com/angelok199751/fks/releases/latest/download/KaraokaBuilderSetup.exe" download>
+                        ⬇ Скачать редактор
+                    </a>
+                    <a class="btn btn-ghost btn-lg" href="player/index.html" target="_blank" rel="noopener">
+                        ▶ Открыть плеер
+                    </a>
+                </div>
+
+                <ul class="hero-notes">
+                    <li>Без регистрации</li>
+                    <li>Работает офлайн</li>
+                    <li>Windows 10 / 11</li>
+                </ul>
+            </div>
+
+            <!-- Мини-макет плеера -->
+            <div class="hero-visual" aria-hidden="true">
+                <div class="mock">
+                    <div class="mock-top">
+                        <span class="mock-back">← Библиотека</span>
+                        <span class="mock-mic">🎙 Микрофон</span>
+                    </div>
+
+                    <div class="mock-title">
+                        Hello
+                        <span>Adele</span>
+                    </div>
+
+                    <div class="mock-screen">
+                        <div class="mock-prev">I was wondering if after all these years</div>
+                        <div class="mock-line">Hello, it's me</div>
+                        <div class="mock-next">you'd like to meet</div>
+                    </div>
+
+                    <div class="mock-controls">
+                        <span class="mock-play">▶ Играть</span>
+                        <span class="mock-ctrl">■ Стоп</span>
+                        <span class="mock-ctrl">↻ Заново</span>
+                        <span class="mock-time">0:42 / 3:12</span>
+                    </div>
+
+                    <div class="mock-indicator">
+                        <div class="mock-track"><span class="mock-marker"></span></div>
+                        <div class="mock-labels">
+                            <i>ниже</i>
+                            <i>точно</i>
+                            <i>выше</i>
+                        </div>
+                    </div>
+
+                    <div class="mock-feedback">✨ Точно в ноту!</div>
+                </div>
+
+                <div class="mock-glow"></div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= DOWNLOADS ================= -->
+
+    <section class="section" id="downloads">
+        <div class="container">
+
+            <div class="section-head">
+                <span class="eyebrow">Скачать</span>
+                <h2>Два приложения — редактор и плеер</h2>
+                <p>
+                    Редактор нужен, чтобы создавать свои песни. Плеер — чтобы петь.
+                    Установленный плеер открывается в собственном окне, а онлайн-версия
+                    работает прямо здесь, в браузере, — без установки.
+                </p>
+            </div>
+
+            <div class="download-grid">
+
+                <!-- Редактор -->
+
+                <article class="download-card">
+                    <div class="dc-head">
+                        <div class="dc-icon dc-icon-pink">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 6h16M4 12h16M4 18h16"/>
+                                <circle cx="9" cy="6" r="2.2"/>
+                                <circle cx="15" cy="12" r="2.2"/>
+                                <circle cx="8" cy="18" r="2.2"/>
+                            </svg>
+                        </div>
+                        <span class="dc-badge">Создание песен</span>
+                    </div>
+
+                    <h3>Редактор караоке</h3>
+                    <p class="dc-desc">
+                        Отделяет минус от вокала, считает мелодию, расставляет текст
+                        и собирает готовый файл <b>.karaoke</b>.
+                    </p>
+
+                    <div class="dc-file">
+                        <span class="dc-file-name">KaraokaBuilderSetup.exe</span>
+                        <span class="dc-file-size">≈ 2 ГБ</span>
+                    </div>
+
+                    <ul class="dc-list">
+                        <li>Windows 10 / 11, 64-бит</li>
+                        <li>В меню «Пуск» — «Караока Билдер»</li>
+                        <li>Для разделения желательна видеокарта</li>
+                        <li>Всё считается на вашем компьютере</li>
+                    </ul>
+
+                    <a class="btn btn-primary btn-block" href="https://github.com/angelok199751/fks/releases/latest/download/KaraokaBuilderSetup.exe" download>
+                        Скачать установщик
+                    </a>
+
+                    <p class="dc-note">Файл большой: скачивание и установка займут время, понадобится несколько ГБ свободного места.</p>
+                </article>
+
+                <!-- Плеер -->
+
+                <article class="download-card download-card-green">
+                    <div class="dc-head">
+                        <div class="dc-icon dc-icon-green">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="9" y="2.8" width="6" height="11.2" rx="3"/>
+                                <path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21M9.2 21h5.6"/>
+                            </svg>
+                        </div>
+                        <span class="dc-badge dc-badge-green">Для пения</span>
+                    </div>
+
+                    <h3>Караоке-плеер</h3>
+                    <p class="dc-desc">
+                        Открывает <b>.karaoke</b>, показывает текст и оценивает,
+                        насколько точно вы попали в ноты.
+                    </p>
+
+                    <div class="dc-file">
+                        <span class="dc-file-name">KaraokePlayerSetup.exe</span>
+                        <span class="dc-file-size">≈ 13 МБ</span>
+                    </div>
+
+                    <ul class="dc-list">
+                        <li>Собственное окно — браузер не нужен</li>
+                        <li>Или откройте онлайн-версию в браузере</li>
+                        <li>Песни хранятся только у вас</li>
+                    </ul>
+
+                    <div class="dc-actions">
+                        <a class="btn btn-green btn-block" href="https://github.com/angelok199751/fks/releases/latest/download/KaraokePlayerSetup.exe" download>
+                            ⬇ Скачать установщик
+                        </a>
+                        <a class="btn btn-ghost btn-block" href="player/index.html" target="_blank" rel="noopener">
+                            ▶ Открыть плеер онлайн
+                        </a>
+                    </div>
+
+                    <p class="dc-note">Установщик всё делает сам: ярлык, собственное окно и всё необходимое уже внутри. Есть и <a class="inline-link" href="https://github.com/angelok199751/fks/releases/latest/download/KaraokePlayer.zip" download>портативная версия (ZIP)</a>.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= HOW ================= -->
+
+    <section class="section" id="how">
+        <div class="container">
+
+            <div class="section-head">
+                <span class="eyebrow">Как пользоваться</span>
+                <h2>Коротко: четыре шага</h2>
+                <p>Сначала один раз соберите песню, потом пойте её сколько угодно.</p>
+            </div>
+
+            <div class="how-grid">
+
+                <article class="how-card">
+                    <div class="how-head">
+                        <span class="how-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M4 6h16M4 12h16M4 18h16"/>
+                                <circle cx="9" cy="6" r="2.2"/>
+                                <circle cx="15" cy="12" r="2.2"/>
+                                <circle cx="8" cy="18" r="2.2"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Собрать песню</h3>
+                            <span class="how-sub">Редактор караоке</span>
+                        </div>
+                    </div>
+
+                    <ol class="steps">
+                        <li>
+                            <b>Установите и запустите редактор.</b>
+                            <span>Откроется окно с проектами.</span>
+                        </li>
+                        <li>
+                            <b>Создайте проект.</b>
+                            <span>Укажите название, исполнителя, вставьте текст и выберите аудиофайл
+                            (mp3, wav, flac или m4a).</span>
+                        </li>
+                        <li>
+                            <b>Пройдите этапы.</b>
+                            <span>Разделение на вокал и минус → анализ мелодии → тайминги текста.
+                            Строки при желании поправьте в редакторе.</span>
+                        </li>
+                        <li>
+                            <b>Сохраните файл.</b>
+                            <span>Нажмите «Сохранить .karaoke» — песня готова для плеера.</span>
+                        </li>
+                    </ol>
+
+                    <p class="how-tip">
+                        💡 Есть свой готовый минус? Его можно прикрепить отдельно — вокал
+                        всё равно возьмётся из полной песни, а в файл пойдёт ваш минус.
+                    </p>
+                </article>
+
+                <article class="how-card how-card-green">
+                    <div class="how-head">
+                        <span class="how-icon">
+                            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="9" y="2.8" width="6" height="11.2" rx="3"/>
+                                <path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21M9.2 21h5.6"/>
+                            </svg>
+                        </span>
+                        <div>
+                            <h3>Спеть песню</h3>
+                            <span class="how-sub">Караоке-плеер</span>
+                        </div>
+                    </div>
+
+                    <ol class="steps">
+                        <li>
+                            <b>Откройте плеер.</b>
+                            <span>Через ярлык «Караоке-плеер» (собственное окно) или прямо на сайте.</span>
+                        </li>
+                        <li>
+                            <b>Добавьте песню.</b>
+                            <span>Нажмите «+ Добавить свою песню» и выберите файл <b>.karaoke</b>.</span>
+                        </li>
+                        <li>
+                            <b>Разрешите микрофон.</b>
+                            <span>В установленном плеере доступ уже разрешён. В онлайн-версии браузер спросит один раз — нажмите «Разрешить».</span>
+                        </li>
+                        <li>
+                            <b>Нажмите «Играть».</b>
+                            <span>Пойте по строкам. Индикатор покажет «ниже / точно / выше»,
+                            а в конце появится результат.</span>
+                        </li>
+                    </ol>
+
+                    <p class="how-tip">
+                        💡 Плеер подсказывает не только после песни: во время пения видно,
+                        куда движется ваш голос относительно мелодии.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ================= LIBRARY ================= -->
+
+    <section class="section" id="library">
+        <div class="container">
+
+            <div class="section-head section-head-center">
+                <span class="eyebrow">Библиотека</span>
+                <h2>Скоро здесь появятся готовые файлы для исполнения</h2>
+                <p>
+                    Мы готовим коллекцию песен, где уже есть минус, текст и мелодия.
+                    Скачал файл — и сразу поёшь, без сборки в редакторе.
+                </p>
+            </div>
+
+            <div class="coming-grid">
+
+                <article class="coming-card">
+                    <div class="coming-top">
+                        <span class="coming-icon">🎵</span>
+                        <span class="coming-badge">Скоро</span>
+                    </div>
+                    <h3>Популярные песни</h3>
+                    <p>Хиты, которые знают наизусть.</p>
+                    <div class="skeleton" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </article>
+
+                <article class="coming-card">
+                    <div class="coming-top">
+                        <span class="coming-icon">🎶</span>
+                        <span class="coming-badge">Скоро</span>
+                    </div>
+                    <h3>Русская эстрада</h3>
+                    <p>Любимые песни для застолья и караоке-вечера.</p>
+                    <div class="skeleton" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </article>
+
+                <article class="coming-card">
+                    <div class="coming-top">
+                        <span class="coming-icon">🎧</span>
+                        <span class="coming-badge">Скоро</span>
+                    </div>
+                    <h3>Зарубежные хиты</h3>
+                    <p>Мировые песни с оригинальным текстом.</p>
+                    <div class="skeleton" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </div>
+                </article>
+
+            </div>
+
+            <div class="library-note">
+                <span class="library-note-dot"></span>
+                А пока любую песню можно собрать самому в редакторе — это займёт несколько минут.
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- ================= FAQ ================= -->
+
+    <section class="section" id="faq">
+        <div class="container faq-wrap">
+
+            <div class="section-head">
+                <span class="eyebrow">Вопросы</span>
+                <h2>Коротко о главном</h2>
+            </div>
+
+            <details class="faq">
+                <summary>Нужен ли интернет?</summary>
+                <p>Для работы редактора и плеера — нет. Интернет нужен только чтобы скачать установщик.
+                Песни, настройки и результаты остаются на вашем компьютере.</p>
+            </details>
+
+            <details class="faq">
+                <summary>Куда сохраняются песни в плеере?</summary>
+                <p>В хранилище приложения на вашем устройстве. Ничего не загружается на сервер,
+                и песни не пропадут после перезапуска. У онлайн-версии хранилище своё — в браузере.</p>
+            </details>
+
+            <details class="faq">
+                <summary>Микрофон не включается — что делать?</summary>
+                <p>В установленном плеере микрофон разрешается автоматически — просто
+                запускайте его через ярлык «Караоке-плеер». В онлайн-версии разрешите
+                доступ в браузере: ему нужен защищённый адрес, и сайт его предоставляет.</p>
+            </details>
+
+            <details class="faq">
+                <summary>Обязательна ли видеокарта для редактора?</summary>
+                <p>Видеокарта ускоряет разделение песни на вокал и минус. Остальные этапы —
+                анализ, тайминги и сборка — работают и без неё.</p>
+            </details>
+
+            <details class="faq">
+                <summary>Windows предупреждает при запуске — это нормально?</summary>
+                <p>Установщик не подписан платным сертификатом, поэтому SmartScreen может написать
+                «Неизвестный издатель». Нажмите «Подробнее» → «Выполнить в любом случае».</p>
+            </details>
+
+            <details class="faq">
+                <summary>Что такое файл .karaoke?</summary>
+                <p>Это один файл-пакет, внутри которого лежат минус, текст, мелодия и данные
+                для прогресс-бара. Его понимает только наш плеер — зато в нём всё сразу,
+                ничего не нужно подбирать вручную.</p>
+            </details>
+
+        </div>
+    </section>
+
+
+    <!-- ================= CTA ================= -->
+
+    <section class="cta">
+        <div class="container cta-inner">
+            <div>
+                <h2>Готовы устроить домашний концерт?</h2>
+                <p>Скачайте редактор, соберите первую песню — и включайте микрофон.</p>
+            </div>
+            <div class="cta-actions">
+                <a class="btn btn-primary btn-lg" href="#downloads">К загрузкам</a>
+                <a class="btn btn-ghost btn-lg" href="player/index.html" target="_blank" rel="noopener">Открыть плеер</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <div class="footer-brand">
+            <span class="logo-mark">
+                <svg class="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="9" y="2.8" width="6" height="11.2" rx="3"/>
+                    <path d="M5.2 11a6.8 6.8 0 0 0 13.6 0M12 17.8V21M9.2 21h5.6"/>
+                </svg>
+            </span>
+            <span>караоке<span class="logo-dot">.</span></span>
+        </div>
+
+        <nav class="footer-nav" aria-label="Ссылки в подвале">
+            <a href="#downloads">Скачать</a>
+            <a href="#how">Как пользоваться</a>
+            <a href="#library">Библиотека</a>
+            <a href="#faq">Вопросы</a>
+        </nav>
+
+        <div class="footer-copy">
+            © <span id="year">2026</span> · Сделано для домашних концертов
+        </div>
+    </div>
+</footer>
+
+<script>
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
