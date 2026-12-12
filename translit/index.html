@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Транслит песен — японский, немецкий, французский | Караоке</title>
-    <meta name="description" content="Вставьте текст песни на японском, немецком или французском и получите читаемую запись русскими буквами. Бесплатно, без регистрации, текст никуда не отправляется.">
+    <title>Транслит песен — 7 языков русскими буквами | Караоке</title>
+    <meta name="description" content="Вставьте текст песни на японском, китайском, корейском, немецком, французском, португальском или английском и получите читаемую запись русскими буквами. Бесплатно, без регистрации, текст никуда не отправляется.">
     <meta name="theme-color" content="#0a0c12">
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="Транслит песен — пойте на любом языке">
-    <meta property="og:description" content="Японский, немецкий и французский текст — русскими буквами. Прямо в браузере.">
+    <meta property="og:description" content="Японский, китайский, корейский, немецкий, французский, португальский и английский — русскими буквами. Прямо в браузере.">
 
     <link rel="icon" href="../favicon.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../style.css">
-    <link rel="stylesheet" href="translit.css?v=1">
+    <link rel="stylesheet" href="translit.css?v=4">
 </head>
 
 <body>
@@ -55,9 +55,10 @@
             </h1>
 
             <p class="lead">
-                Вставьте текст песни на японском, немецком или французском —
-                получите те же слова, записанные русскими буквами.
-                Ничего не нужно устанавливать и никуда не отправляется.
+                Вставьте текст песни на японском, китайском, корейском, немецком,
+                французском, португальском или английском — получите те же слова,
+                записанные русскими буквами. Ничего не нужно устанавливать,
+                и текст никуда не отправляется.
             </p>
         </div>
     </section>
@@ -71,8 +72,12 @@
                     <div class="lang-tabs" role="tablist" aria-label="Язык текста">
                         <button class="lang-tab active" type="button" role="tab" aria-selected="true" data-lang="auto">Авто</button>
                         <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="ja">日本語 · Японский</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="zh">中文 · Китайский</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="ko">한국어 · Корейский</button>
                         <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="de">Deutsch · Немецкий</button>
                         <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="fr">Français · Французский</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="pt">Português · Португальский</button>
+                        <button class="lang-tab" type="button" role="tab" aria-selected="false" data-lang="en">English · Английский</button>
                     </div>
 
                     <div class="translit-actions">
@@ -87,7 +92,7 @@
                         <textarea
                             id="sourceText"
                             class="translit-input"
-                            placeholder="Вставьте текст песни на японском, немецком или французском…"
+                            placeholder="Вставьте текст песни на японском, китайском, корейском, немецком, французском, португальском или английском…"
                             spellcheck="false"
                             autocapitalize="off"
                             autocomplete="off"
@@ -115,6 +120,7 @@
             <p class="translit-note">
                 Это <strong>чтение, а не перевод</strong>: инструмент показывает, как произносить слова,
                 но не объясняет их смысл. Текст обрабатывается прямо в браузере и никуда не отправляется.
+                Язык определяется автоматически, но его можно выбрать вручную.
             </p>
 
         </div>
@@ -125,8 +131,8 @@
 
             <div class="section-head section-head-center">
                 <span class="eyebrow">Как это работает</span>
-                <h2>Три языка — три подхода</h2>
-                <p>Чем сложнее письменность, тем больше данных нужно для чтения.</p>
+                <h2>Семь языков — разные подходы</h2>
+                <p>Чем сложнее письменность, тем больше данных нужно для чтения. Словари загружаются только при первом тексте на языке.</p>
             </div>
 
             <div class="translit-cards">
@@ -137,6 +143,26 @@
                         Кана читается сразу, а кандзи — по словарю чтений. Словарь
                         (~17 МБ) скачивается один раз при первом японском тексте
                         и дальше берётся из кэша браузера.
+                    </p>
+                </article>
+
+                <article class="translit-info">
+                    <div class="translit-info-icon">中</div>
+                    <h3>Китайский</h3>
+                    <p>
+                        Иероглифы превращаются в пиньинь с учётом контекста,
+                        а затем — в русские буквы по системе Палладия. Тоны
+                        не показываются: для пения важнее само чтение.
+                    </p>
+                </article>
+
+                <article class="translit-info">
+                    <div class="translit-info-icon">한</div>
+                    <h3>Корейский</h3>
+                    <p>
+                        Хангыль разбирается на буквы по правилам: озвончение
+                        между гласными, перенос конечной согласной в следующий
+                        слог. Словарь не нужен, всё считается на месте.
                     </p>
                 </article>
 
@@ -154,9 +180,29 @@
                     <div class="translit-info-icon">ç</div>
                     <h3>Французский</h3>
                     <p>
-                        Носовые гласные, немые окончания и сочетания вроде
-                        <em>ch</em>, <em>qu</em>, <em>gn</em>. Запись приблизительная:
-                        французское произношение зависит от контекста.
+                        Носовые гласные, немые окончания, элизии и сочетания
+                        вроде <em>ch</em>, <em>qu</em>, <em>gn</em>. Запись
+                        приблизительная: французское произношение зависит от контекста.
+                    </p>
+                </article>
+
+                <article class="translit-info">
+                    <div class="translit-info-icon">ã</div>
+                    <h3>Португальский</h3>
+                    <p>
+                        Бразильское чтение: носовые <em>ão</em>, <em>ãe</em>,
+                        <em>nh</em> → «нь», <em>lh</em> → «л», конечные
+                        <em>-e</em>/<em>-o</em> и мягкие <em>di</em>/<em>ti</em>.
+                    </p>
+                </article>
+
+                <article class="translit-info">
+                    <div class="translit-info-icon">A</div>
+                    <h3>Английский</h3>
+                    <p>
+                        Чтение берётся из словаря произношений CMU (~126 тысяч
+                        слов), поэтому знакомые слова звучат предсказуемо.
+                        Для редких имён остаются правила по буквам.
                     </p>
                 </article>
             </div>
@@ -197,7 +243,7 @@
     const year = document.getElementById('year');
     if (year) year.textContent = new Date().getFullYear();
 </script>
-<script src="translit.js?v=1"></script>
+<script src="translit.js?v=5"></script>
 
 </body>
 </html>

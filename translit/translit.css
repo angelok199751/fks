@@ -52,32 +52,37 @@
 }
 
 .lang-tabs {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 4px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgba(9, 11, 17, .45);
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    gap: 6px;
+    padding: 0;
+    border: 0;
+    background: none;
 }
 
 .lang-tab {
-    border: 1px solid transparent;
+    width: 100%;
+    border: 1px solid var(--line);
     border-radius: 999px;
-    padding: 8px 14px;
-    background: transparent;
+    padding: 8px 12px;
+    background: rgba(9, 11, 17, .45);
     color: var(--muted);
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     line-height: 1.2;
+    text-align: center;
     cursor: pointer;
     white-space: nowrap;
     transition: color .15s ease, background .15s ease, border-color .15s ease, box-shadow .15s ease;
 }
 
-.lang-tab:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
+.lang-tab:hover {
+    color: var(--text);
+    border-color: #3a4560;
+    background: rgba(255, 255, 255, .06);
+}
 
 .lang-tab:focus-visible {
     outline: 2px solid var(--blue);
@@ -86,6 +91,7 @@
 
 .lang-tab.active {
     color: #fff;
+    border-color: transparent;
     background: linear-gradient(92deg, var(--pink), #ff7a5c);
     box-shadow: 0 6px 18px rgba(255, 77, 141, .28);
 }
@@ -256,7 +262,7 @@
 
 .translit-cards {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 18px;
 }
 
@@ -312,6 +318,12 @@
 
 @media (max-width: 980px) {
     .translit-cards {
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+}
+
+@media (max-width: 760px) {
+    .translit-cards {
         grid-template-columns: 1fr;
     }
 }
@@ -334,7 +346,18 @@
     .translit-hero { padding-top: 40px; }
     .translit-card { padding: 16px; border-radius: 20px; }
     .translit-toolbar { align-items: stretch; }
-    .lang-tabs { justify-content: center; }
+    .lang-tabs {
+        display: flex;
+        justify-content: flex-start;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+    }
+    .lang-tabs::-webkit-scrollbar { display: none; }
+    .lang-tab { scroll-snap-align: start; flex: none; width: auto; }
     .translit-actions { justify-content: flex-end; }
     .pane-title { padding: 11px 13px 9px; }
     .translit-input,

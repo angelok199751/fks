@@ -139,6 +139,17 @@ img, svg { display: block; max-width: 100%; }
 
 .nav a:hover { color: var(--text); background: rgba(255, 255, 255, .05); }
 
+.header-inner .header-tool {
+    display: none;
+    padding: 8px 13px;
+    gap: 7px;
+}
+
+.header-tool .ico {
+    width: 18px;
+    height: 18px;
+}
+
 /* ============================================================
    BUTTONS
    ============================================================ */
@@ -260,7 +271,12 @@ img, svg { display: block; max-width: 100%; }
 .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
+}
+
+.hero-translit-btn {
+    padding-left: 22px;
+    padding-right: 22px;
 }
 
 .hero-notes {
@@ -1132,7 +1148,9 @@ img, svg { display: block; max-width: 100%; }
 
     .nav { display: none; }
 
-    .header-inner { min-height: 64px; }
+    .header-inner { min-height: 64px; gap: 12px; }
+
+    .header-inner .header-tool { display: inline-flex; }
 
     .hero { padding-top: 44px; }
 
@@ -1157,9 +1175,31 @@ img, svg { display: block; max-width: 100%; }
 
     .btn-lg { width: 100%; }
 
+    .header-tool-text { display: none; }
+
+    .header-tool { padding: 9px 11px; }
+
     .mock-controls { flex-wrap: wrap; }
 
     .mock-time { margin-left: 0; width: 100%; }
+}
+
+@media (max-width: 400px) {
+    .container { width: calc(100% - 24px); }
+
+    .header-inner { gap: 8px; }
+
+    .logo { gap: 8px; flex-shrink: 0; }
+
+    .logo-mark { width: 32px; height: 32px; border-radius: 9px; }
+
+    .logo-mark .ico { width: 18px; height: 18px; }
+
+    .logo-text { font-size: 22px; }
+
+    .header-tool { flex-shrink: 0; padding: 8px 10px; }
+
+    .header-inner .btn-small { padding: 8px 12px; font-size: 12.5px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
